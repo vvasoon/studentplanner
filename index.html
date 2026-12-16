@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f6f3">
+<meta name="description" content="Student Planner — личный учебный органайзер">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Student Planner</title>
+<style>
+:root{--bg:#f7f6f3;--paper:#fff;--ink:#49433e;--muted:#988e84;--line:#eae6e0;--soft:#f5f3f0;--accent:#81766b;--shadow:0 8px 28px #62584b0c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:760px;margin:auto;padding:18px 16px calc(28px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;letter-spacing:.08em}
+.brand{text-align:center;padding:28px 0 20px}.cross{color:#aa9f93;font-size:22px;letter-spacing:.4em}.brand h1{font:500 clamp(27px,6vw,36px)/1.2 Georgia,serif;margin:8px 0 5px;letter-spacing:.02em}.brand p{font:italic 13px Georgia,serif;color:#a69b90;margin:0}.ornament{color:#b5aaa0;margin-top:12px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:19px;padding:17px;margin:12px 0;box-shadow:var(--shadow)}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px}.eyebrow{font-size:10px;letter-spacing:.13em;color:var(--muted);text-transform:uppercase}.week{font:24px Georgia,serif;margin:3px 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}.stat{background:var(--soft);border-radius:13px;padding:12px}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{font:26px Georgia,serif}
+nav{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}nav button,.daybtn,.ghost,.primary{border:1px solid var(--line);border-radius:999px;padding:9px 12px;background:#fff;color:var(--accent);white-space:nowrap;font-size:12px}nav button.active,.daybtn.active,.primary{background:#766b61;color:#fff;border-color:#766b61}
+h2{font:22px Georgia,serif;margin:4px 0 14px}h3{font:17px Georgia,serif;margin:0 0 8px}
+.days{display:flex;gap:6px;overflow:auto;margin:12px 0}.daybtn{padding:8px 11px}.lesson{border:1px solid var(--line);border-radius:13px;padding:13px;margin:9px 0;background:#fff}.lesson-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.time{font-size:11px;color:var(--muted)}.lesson-name{font-weight:600;margin:4px 0}.tag{display:inline-block;background:var(--soft);color:#81766b;padding:4px 8px;border-radius:99px;font-size:11px}.detail{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.detail p{margin:6px 0;color:#817970;font-size:13px}
+label{display:block;color:#8d8379;font-size:12px;margin:10px 0 5px}input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);outline:none}textarea{min-height:76px;resize:vertical}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.primary{padding:10px 15px;font-size:13px}.ghost{padding:10px 14px}
+.task{border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0;display:flex;gap:10px;align-items:flex-start}.task input{width:auto;margin-top:4px;accent-color:#766b61}.task.done .tasktitle{text-decoration:line-through;color:#aaa}
+.gradebox{background:var(--soft);padding:13px;border-radius:13px}.gradebox strong{font:28px Georgia,serif}
+.notice{font-size:12px;color:#968b80;line-height:1.5}.quote{text-align:center;padding:20px 8px 10px}.quote .cross{font-size:19px}.quote blockquote{font:italic 18px/1.45 Georgia,serif;margin:12px auto 7px;max-width:480px}.quote small{color:var(--muted);font-size:11px}.quote .candle{margin-top:12px;color:#b5aaa0}
+.empty{padding:20px;text-align:center;color:var(--muted);font-size:13px}.filebox{border:1px dashed #cfc6bc;background:var(--soft);padding:20px;border-radius:15px;text-align:center}
+footer{text-align:center;color:#b2a99f;font-size:10px;margin-top:10px}
+@media(min-width:600px){.app{padding-top:26px}.panel{padding:21px}.lesson{padding:15px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><span>✝ &nbsp; ЛД-603</span><span>🕯 STUDENT LIFE</span></header>
+<div class="brand"><div class="cross">✧ ✝ ✧</div><h1>Student Planner</h1><p>your personal study journal</p><div class="ornament">────── ✝ ──────</div></div>
+<section class="panel">
+ <div class="topline"><div><div class="eyebrow">Твоя учёба</div><div class="week" id="weekLabel">17 неделя</div></div><div class="btnrow" style="margin:0"><button class="ghost" id="prevWeek">‹</button><button class="ghost" id="nextWeek">›</button></div></div>
+ <div class="stats"><div class="stat"><small>Занятий за неделю</small><strong id="lessonCount">17</strong></div><div class="stat"><small>Выполнено задач</small><strong id="taskCount">0/0</strong></div></div>
+ <nav id="tabs">
+  <button data-tab="schedule" class="active">▦ Расписание</button><button data-tab="tasks">☷ Задачи</button><button data-tab="grades">✧ Оценки</button><button data-tab="auto">✝ Автомат</button><button data-tab="scanner">⌗ Сканер</button>
+ </nav>
+</section>
+<main class="panel" id="view"></main>
+<div class="quote"><div class="cross">✝</div><blockquote>«Свет во тьме светит, и тьма не объяла его».</blockquote><small>Евангелие от Иоанна 1:5</small><div class="candle">────── 🕯️ ──────</div></div>
+<footer>STUDENT PLANNER · ЛД-603</footer>
+</div>
+<script>
+const initialDays=[
+{name:"Понедельник",date:"21.12",items:[["09:30–11:05","Русский язык","Практика"],["11:25–13:00","История","Не указано"],["13:20–14:55","ОБЗР","Не указано"],["15:05–16:40","Иностранный язык","Не указано"]]},
+{name:"Вторник",date:"22.12",items:[["11:25–13:00","Химия","Не указано"],["13:20–14:55","Математика","Не указано"]]},
+{name:"Среда",date:"23.12",items:[["09:30–11:05","Биология","Не указано"],["11:25–13:00","Математика","Не указано"],["13:20–14:55","Литература","Не указано"],["15:05–16:40","ОБЗР","Не указано"]]},
+{name:"Четверг",date:"24.12",items:[["09:30–11:05","ОБЗР","Не указано"],["11:25–13:00","Обществознание","Не указано"]]},
+{name:"Пятница",date:"25.12",items:[["09:30–11:05","Иностранный язык","Не указано"],["11:25–13:00","ОБЗР","Не указано"],["13:20–14:55","Математика","Не указано"],["15:05–16:40","Химия","Не указано"]]},
+{name:"Суббота",date:"26.12",items:[["09:30–11:05","Физическая культура","Не указано"]]}];
+const defaultData={week:17,day:0,schedules:{"17":initialDays},tasks:[],grades:{},activity:{},reports:{},attendance:{}};
+let data;try{data={...defaultData,...JSON.parse(localStorage.getItem("studentPlannerData")||"{}")};}catch(e){data={...defaultData};}
+let tab="schedule",opened=-1,previewUrl="";
+function save(){localStorage.setItem("studentPlannerData",JSON.stringify(data));renderStats()}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function currentDays(){return data.schedules[String(data.week)]||[]}
+function renderStats(){const ds=currentDays();document.getElementById("weekLabel").textContent=data.week+" неделя";document.getElementById("lessonCount").textContent=ds.reduce((n,d)=>n+d.items.length,0);const done=data.tasks.filter(t=>t.done).length;document.getElementById("taskCount").textContent=done+"/"+data.tasks.length}
+function switchTab(t){tab=t;opened=-1;document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));render()}
+document.getElementById("tabs").addEventListener("click",e=>{let b=e.target.closest("button[data-tab]");if(b)switchTab(b.dataset.tab)});
+document.getElementById("prevWeek").onclick=()=>{data.week=Math.max(1,data.week-1);save();render()};
+document.getElementById("nextWeek").onclick=()=>{data.week++;save();render()};
+function render(){renderStats();const v=document.getElementById("view");
+if(tab==="schedule")renderSchedule(v);
+if(tab==="tasks")renderTasks(v);
+if(tab==="grades")renderGrades(v);
+if(tab==="auto")renderAuto(v);
+if(tab==="scanner")renderScanner(v)}
+function renderSchedule(v){const ds=currentDays();if(!ds.length){v.innerHTML=`<div class="eyebrow">ТВОЙ УЧЕБНЫЙ ДЕНЬ</div><h2>Расписание</h2><div class="empty">На эту неделю расписание ещё не добавлено.</div><button class="primary" onclick="switchTab('scanner')">Добавить расписание</button>`;return}
+v.innerHTML=`<div class="eyebrow">ТВОЙ УЧЕБНЫЙ ДЕНЬ</div><h2>Занятия сегодня</h2><div class="days">${ds.map((d,i)=>`<button class="daybtn ${i===data.day?'active':''}" data-day="${i}">${d.name.slice(0,2)}</button>`).join("")}</div><div class="notice">${esc(ds[data.day]?.name||"")} · ${esc(ds[data.day]?.date||"")}</div><div id="lessons"></div><div class="btnrow"><button class="ghost" id="addLesson">＋ Добавить пару</button><button class="ghost" id="editDay">✎ Изменить день</button></div>`;
+v.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{data.day=+b.dataset.day;save();render()});
+const list=v.querySelector("#lessons");const day=ds[data.day];day.items.forEach((l,i)=>{let card=document.createElement("div");card.className="lesson";card.innerHTML=`<div class="lesson-head"><span class="time">${esc(l[0])}</span><button class="ghost" style="padding:5px 9px" aria-label="Подробнее">${opened===i?"⌃":"⌄"}</button></div><div class="lesson-name">${esc(l[1])}</div><span class="tag">${esc(l[2]||"Не указано")}</span>${opened===i?`<div class="detail"><h3>Карточка занятия ✝</h3><label>Преподаватель</label><input data-field="teacher" placeholder="ФИО преподавателя" value="${esc(l[3]||"")}"><label>Кабинет</label><input data-field="room" placeholder="Например, 3.1" value="${esc(l[4]||"")}"><label>Тип занятия</label><select data-field="type"><option ${l[2]==="Не указано"?"selected":""}>Не указано</option><option ${l[2]==="Лекция"?"selected":""}>Лекция</option><option ${l[2]==="Практика"?"selected":""}>Практика</option></select><label>Домашнее задание</label><textarea data-field="homework" placeholder="Что задали?">${esc(l[5]||"")}</textarea><label>Заметки и конспекты</label><textarea data-field="notes" placeholder="Твои записи...">${esc(l[6]||"")}</textarea><div class="btnrow"><button class="primary" data-save="${i}">Сохранить</button><button class="ghost" data-task="${i}">＋ В задачи</button><button class="ghost" data-delete="${i}">Удалить пару</button></div></div>`:""}`;
+card.querySelector("button").onclick=()=>{opened=opened===i?-1:i;render()};
+if(opened===i){card.querySelector("[data-save]").onclick=()=>{const fields=["teacher","room","type","homework","notes"];fields.forEach((f,j)=>l[3+j]=card.querySelector(`[data-field="${f}"]`).value);save();render()};
+card.querySelector("[data-task]").onclick=()=>{const hw=l[5]||"Домашнее задание: "+l[1];data.tasks.push({title:hw,subject:l[1],date:"",done:false});save();switchTab("tasks")};
+card.querySelector("[data-delete]").onclick=()=>{if(confirm("Удалить эту пару?")){day.items.splice(i,1);opened=-1;save();render()}}}
+list.appendChild(card)});
+v.querySelector("#addLesson").onclick=()=>{let name=prompt("Название предмета");if(!name)return;let time=prompt("Время пары, например 09:30–11:05","09:30–11:05")||"";day.items.push([time,name,"Не указано"]);save();render()};
+v.querySelector("#editDay").onclick=()=>{let name=prompt("Название дня",day.name);if(name)day.name=name;let date=prompt("Дата",day.date);if(date)day.date=date;save();render()}}
+function renderTasks(v){v.innerHTML=`<div class="eyebrow">ТВОИ ДЕЛА</div><h2>Задачи и дедлайны</h2><form id="taskForm"><label>Название задачи</label><input id="taskTitle" required placeholder="Например, выучить параграф"><div class="formgrid"><div><label>Предмет</label><input id="taskSubject" placeholder="Предмет"></div><div><label>Срок</label><input id="taskDate" type="date"></div></div><div class="btnrow"><button class="primary">＋ Добавить задачу</button></div></form><div id="taskList"></div>`;
+v.querySelector("#taskForm").onsubmit=e=>{e.preventDefault();data.tasks.push({title:v.querySelector("#taskTitle").value,subject:v.querySelector("#taskSubject").value,date:v.querySelector("#taskDate").value,done:false});save();render()};
+const list=v.querySelector("#taskList");if(!data.tasks.length)list.innerHTML='<div class="empty">Пока задач нет. Добавь первую выше 🕯</div>';
+data.tasks.forEach((t,i)=>{let el=document.createElement("div");el.className="task"+(t.done?" done":"");el.innerHTML=`<input type="checkbox" ${t.done?"checked":""}><div style="flex:1"><div class="tasktitle">${esc(t.title)}</div><div class="notice">${esc(t.subject||"Без предмета")} · ${t.date?esc(t.date):"Срок не задан"}</div></div><button class="ghost" style="padding:5px 9px">×</button>`;el.querySelector("input").onchange=e=>{t.done=e.target.checked;save();render()};el.querySelector("button").onclick=()=>{data.tasks.splice(i,1);save();render()};list.appendChild(el)})}
+const subjects=["Русский язык","История","ОБЗР","Иностранный язык","Химия","Математика","Биология","Литература","Обществознание","Физическая культура"];
+function renderGrades(v){v.innerHTML=`<div class="eyebrow">УЧЕБНЫЕ РЕЗУЛЬТАТЫ</div><h2>Мои оценки</h2><div class="notice">Пятибалльная шкала · теория и практика отдельно</div><label>Предмет</label><select id="gradeSubject">${subjects.map(s=>`<option>${s}</option>`).join("")}</select><div id="gradeArea"></div>`;
+const sel=v.querySelector("#gradeSubject");function show(){const g=data.grades[sel.value]||{theory:[],practice:[]};v.querySelector("#gradeArea").innerHTML=`<div class="formgrid"><div class="gradebox"><label>Теория</label><strong>${avg(g.theory)}</strong><div class="notice">${g.theory.length?g.theory.join(", "):"Оценок пока нет"}</div><label>Добавить оценку</label><select id="theoryAdd">${[2,3,4,5].map(x=>`<option>${x}</option>`).join("")}</select><button class="ghost" id="addTheory">＋ Добавить</button></div><div class="gradebox"><label>Практика</label><strong>${avg(g.practice)}</strong><div class="notice">${g.practice.length?g.practice.join(", "):"Оценок пока нет"}</div><label>Добавить оценку</label><select id="practiceAdd">${[2,3,4,5].map(x=>`<option>${x}</option>`).join("")}</select><button class="ghost" id="addPractice">＋ Добавить</button></div></div><div class="gradebox" style="margin-top:10px"><label>Среднее по предмету</label><strong>${avg([...g.theory,...g.practice])}</strong></div>`;["theory","practice"].forEach(k=>v.querySelector("#add"+(k==="theory"?"Theory":"Practice")).onclick=()=>{g[k].push(+v.querySelector("#"+k+"Add").value);data.grades[sel.value]=g;save();show()})}sel.onchange=show;show()}
+function avg(a){return a&&a.length?(a.reduce((x,y)=>x+y,0)/a.length).toFixed(2):"—"}
+function renderAuto(v){v.innerHTML=`<div class="eyebrow">ТВОИ ДОСТИЖЕНИЯ</div><h2>Путь к автомату</h2><p class="notice">Это ориентир, а не обещание автомата. Итог зависит от правил преподавателя.</p><label>Предмет</label><select id="autoSubject">${subjects.map(s=>`<option>${s}</option>`).join("")}</select><label>Активность на занятиях (1–5)</label><input id="activity" type="range" min="1" max="5" value="3"><div class="notice" id="activityVal">3 из 5</div><label>Дополнительные работы (доклады, рефераты, презентации)</label><input id="reports" type="number" min="0" value="0"><label>Посещаемость (по желанию)</label><select id="attendance"><option value="">Не учитывать</option><option>Хорошая</option><option>Средняя</option><option>Есть пропуски</option></select><div class="gradebox" style="margin-top:15px"><strong>Критерии преподавателя</strong><p class="notice">Добавь требования преподавателя, когда они будут известны. Приложение не станет придумывать процент вероятности.</p></div>`;
+const s=v.querySelector("#autoSubject"),a=v.querySelector("#activity"),r=v.querySelector("#reports"),att=v.querySelector("#attendance");function update(){data.activity[s.value]=+a.value;data.reports[s.value]=+r.value;data.attendance[s.value]=att.value;save();v.querySelector("#activityVal").textContent=a.value+" из 5"}s.onchange=()=>{a.value=data.activity[s.value]||3;r.value=data.reports[s.value]||0;att.value=data.attendance[s.value]||"";update()};a.oninput=update;r.onchange=update;att.onchange=update}
+function renderScanner(v){v.innerHTML=`<div class="eyebrow">НОВОЕ РАСПИСАНИЕ</div><h2>Сканер расписания</h2><div class="filebox"><div style="font-size:30px">⌗</div><strong>Загрузи фото или скриншот</strong><p class="notice">Выбери изображение, чтобы просмотреть его. В этой офлайн-версии автоматическое ИИ-распознавание пока не подключено — данные можно внести вручную.</p><input type="file" id="scheduleFile" accept="image/*"></div><div id="imagePreview"></div><label>Номер учебной недели</label><input id="scanWeek" type="number" min="1" value="${data.week}"><label>Импортировать пустую неделю</label><p class="notice">Создаст неделю, не удаляя другие расписания.</p><button class="primary" id="createWeek">Создать неделю</button><div class="btnrow"><button class="ghost" id="exportData">Экспортировать резервную копию</button><label class="ghost" style="display:inline-block">Импорт копии<input type="file" id="importData" accept="application/json" hidden></label></div>`;
+v.querySelector("#scheduleFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const url=URL.createObjectURL(f);v.querySelector("#imagePreview").innerHTML=`<img src="${url}" alt="Предпросмотр расписания" style="width:100%;max-height:280px;object-fit:contain;margin-top:12px;border-radius:12px">`};
+v.querySelector("#createWeek").onclick=()=>{let w=Math.max(1,+v.querySelector("#scanWeek").value||1);if(!data.schedules[String(w)])data.schedules[String(w)]=[];data.week=w;data.day=0;save();switchTab("schedule")};
+v.querySelector("#exportData").onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="student-planner-backup.json";a.click();URL.revokeObjectURL(a.href)};
+v.querySelector("#importData").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.schedules||!d.tasks)throw 0;data=d;save();render()}catch{alert("Не удалось прочитать резервную копию.")}};r.readAsText(f)}}
+render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
